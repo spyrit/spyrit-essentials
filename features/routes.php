@@ -41,8 +41,12 @@ function spy_check_version(WP_REST_Request $request)
     }
     $plugins = get_plugins();
     foreach ($plugins as $key => $value) {
+        // Slug wordpress.org = dossier du plugin (ou nom du fichier pour un plugin à fichier unique) : le TextDomain
+        // ne suffit pas, une extension pouvant reprendre celui du plugin principal (TranslatePress Business, ACF Pro…).
+        $slug = dirname($key);
         $pluginArr = [
             'name' => $value['TextDomain'],
+            'slug' => '.' === $slug ? basename($key, '.php') : $slug,
             'version' => $value['Version'],
             'active' => is_plugin_active($key),
         ];
